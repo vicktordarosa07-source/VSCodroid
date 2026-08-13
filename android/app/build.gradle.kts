@@ -27,7 +27,7 @@ android {
 
     defaultConfig {
         applicationId = "com.vscodroid"
-        minSdk = 33
+        minSdk = 31
         targetSdk = 36
         versionCode = 11
         versionName = "1.1.0"

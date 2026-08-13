@@ -6,6 +6,7 @@ import android.app.Service
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Binder
+import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
@@ -78,11 +79,19 @@ class NodeService : Service() {
         }
 
         if (!isServiceRunning) {
+            // specialUse FGS type is only available on API 34+. On API 31-33 fall
+            // back to DATA_SYNC so the service can still start in the foreground
+            // without crashing. Keep the manifest specialUse declaration for 34+.
+            val fgsType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+            } else {
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+            }
             ServiceCompat.startForeground(
                 this,
                 VSCodroidApp.NOTIFICATION_ID,
                 createNotification(),
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+                fgsType
             )
             isServiceRunning = true
             launchServer()
