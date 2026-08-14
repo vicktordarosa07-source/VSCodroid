@@ -7,7 +7,6 @@
 
     <!-- Foreground service: keep Node.js server alive -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
     <!-- Notifications: server status in notification shade -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -139,11 +138,7 @@
         <service
             android:name=".service.NodeService"
             android:exported="false"
-            android:foregroundServiceType="specialUse">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Local development server for code editor" />
-        </service>
+            android:foregroundServiceType="dataSync" />
 
     </application>
 
